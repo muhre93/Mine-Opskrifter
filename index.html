@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mine opskrifter</title>
+<title>Mike’s opskrifter</title>
 <meta name="description" content="Mine egne opskrifter – altid med i lommen">
-<meta property="og:title" content="Mine opskrifter">
+<meta property="og:title" content="Mike’s opskrifter">
 <meta property="og:description" content="En opskrift er blevet delt med dig 🍲">
 <meta name="theme-color" content="#fbf5ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191513" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Opskrifter">
+<meta name="apple-mobile-web-app-title" content="Mike’s opskrifter">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -326,7 +326,7 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
   <div class="bar">
     <button id="back" class="icon" aria-label="Tilbage" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button id="home" class="icon" aria-label="Til forsiden" title="Til forsiden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
-    <h1 id="htitle">Mine opskrifter</h1>
+    <h1 id="htitle">Mike’s opskrifter</h1>
     <button id="gear" class="icon" aria-label="Indstillinger" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="sub" id="hsub" hidden>Hvad skal vi lave i dag?</div>
@@ -416,7 +416,7 @@ const setRef = () => doc(db, 'users', user.uid, 'settings', 'main');
 const catEmoji = r => (categories.find(c => (r.categories || []).includes(c.name)) || {}).emoji || '🍲';
 const thumbHtml = r => `<div class="th">${r.thumb ? `<img src="${r.thumb}" alt="">` : catEmoji(r)}</div>`;
 const shareUrl = id => location.origin + location.pathname + '#/s/' + id;
-const fileName = t => (String(t).replace(/[\\/:*?"<>|#]+/g, '').trim() || 'opskrifter') + ' - Mine opskrifter.json';
+const fileName = t => (String(t).replace(/[\\/:*?"<>|#]+/g, '').trim() || 'opskrifter') + ' - Mike’s opskrifter.json';
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); }
 function busy(on, txt = 'Gemmer…'){ const b = $('#busy'); b.textContent = txt; b.hidden = !on; }
 // Offline: Firestore køer skrivningen lokalt – vent kun på serveren når vi er online
@@ -446,7 +446,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferr
 window.addEventListener('appinstalled', () => { deferredPrompt = null; lsSet('installDismissed', '1'); toast('Appen er lagt på din hjemmeskærm 🎉'); if (route() === '#/') renderList(); });
 const SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 async function install(){
-  if (isStandalone()) { openSheet('<h3 class="sh">Allerede installeret ✓</h3><p>Du bruger allerede Mine opskrifter som app.</p>'); return; }
+  if (isStandalone()) { openSheet('<h3 class="sh">Allerede installeret ✓</h3><p>Du bruger allerede Mike’s opskrifter som app.</p>'); return; }
   if (deferredPrompt) {
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
@@ -460,14 +460,14 @@ async function install(){
       <ol class="howto">
         <li>Tryk på <b>Del</b>-knappen ${SHARE_SVG} i Safari (nederst eller ved adresselinjen)</li>
         <li>Rul ned og vælg <b>Føj til hjemmeskærm</b></li>
-        <li>Tryk <b>Tilføj</b> – så ligger Mine opskrifter som en app 🎉</li>
+        <li>Tryk <b>Tilføj</b> – så ligger Mike’s opskrifter som en app 🎉</li>
       </ol>
       <p class="muted">Bruger du Chrome på iPhone, finder du Del-knappen i adresselinjen.</p>${ok}`
     : `<h3 class="sh">Læg appen på startskærmen</h3>
       <ol class="howto">
         <li>Tryk på menuen <b>⋮</b> øverst til højre i Chrome</li>
         <li>Vælg <b>Installér app</b> eller <b>Føj til startskærm</b></li>
-        <li>Bekræft – så ligger Mine opskrifter som en app 🎉</li>
+        <li>Bekræft – så ligger Mike’s opskrifter som en app 🎉</li>
       </ol>
       <p class="muted">I Samsung Internet hedder det <b>Tilføj side til → Startskærm</b>. På computeren finder du det i Chromes adresselinje.</p>${ok}`);
 }
@@ -550,7 +550,7 @@ function stopWake(){ wantWake = false; if (wakeLock) { wakeLock.release().catch(
 const wakePill = () => `<button class="pill" id="wake"><span class="sw"></span><span>☀️</span><span class="wl">Hold skærmen tændt</span></button>`;
 
 /* ---------- topbjælke ---------- */
-function chrome(view, title = 'Mine opskrifter'){
+function chrome(view, title = 'Mike’s opskrifter'){
   document.body.className = 'v-' + view;
   $('#back').hidden = !['detail', 'edit', 'shared'].includes(view) || (view === 'shared' && !user);
   $('#home').hidden = $('#back').hidden;
@@ -693,6 +693,9 @@ window.addEventListener('hashchange', () => {
   syncDepth();
   closePopover();
   if (lastRoute === '#/') listScroll = window.scrollY;
+  // Går man fra forsiden ind i en opskrift (eller videre), tømmes søgningen,
+  // så forsiden er "ren", når man kommer tilbage
+  if (lastRoute === '#/' && h !== '#/' && searchEl.value) { searchEl.value = ''; listScroll = 0; }
   if (!/^#\/(r|s)\//.test(h)) stopWake();
   closeSheet();
   render();
@@ -718,7 +721,7 @@ async function googleLogin(){
 function renderLogin(){
   app.innerHTML = `<div class="login">
     <img src="icons/icon-192.png" alt="">
-    <h2>Mine opskrifter</h2>
+    <h2>Mike’s opskrifter</h2>
     <p class="muted">Alle dine opskrifter samlet ét sted –<br>altid med i lommen.</p>
     <button class="btn gbtn" id="gbtn">${G_SVG} Log ind med Google</button>
     ${isStandalone() ? '' : '<p style="margin-top:26px"><button class="btn sm" id="linst">📲 Læg appen på hjemmeskærmen</button></p>'}
@@ -820,7 +823,7 @@ function renderList(){
   else sortList(res);
 
   const banner = showBanner() ? `<div class="banner"><div class="bi">📲</div>
-    <div class="bt"><b>Få appen på din telefon</b>Læg Mine opskrifter på hjemmeskærmen</div>
+    <div class="bt"><b>Få appen på din telefon</b>Læg Mike’s opskrifter på hjemmeskærmen</div>
     <button class="btn sm" id="bInst">Tilføj</button><button class="bx" id="bX" aria-label="Luk">✕</button></div>` : '';
   const cats = `<div class="cats">
     <button class="cat fav ${activeCat === FAV ? 'on' : ''}" data-c="${FAV}">❤️ Favoritter</button>
@@ -1106,7 +1109,7 @@ function openShareSheet(r){
       <button class="opt" id="oLink"><span class="oi">💬</span><span><b>Send link</b><small>Til Messenger, SMS eller mail – modtageren kan se opskriften og gemme den</small></span></button>
       <button class="opt" id="oText"><span class="oi">📝</span><span><b>Send som tekst</b><small>Ingredienser og fremgangsmåde som almindelig tekst</small></span></button>
       <button class="opt" id="oPrint"><span class="oi">🖨️</span><span><b>Udskriv / gem som PDF</b><small>Vælg “Gem som PDF” i udskriftsvinduet</small></span></button>
-      <button class="opt" id="oFile"><span class="oi">💾</span><span><b>Gem som fil</b><small>Med billeder – kan importeres i Mine opskrifter igen</small></span></button>
+      <button class="opt" id="oFile"><span class="oi">💾</span><span><b>Gem som fil</b><small>Med billeder – kan importeres i Mike’s opskrifter igen</small></span></button>
     </div>`);
   $('#oLink').onclick = () => shareLink(r);
   $('#oText').onclick = async () => {
@@ -1225,7 +1228,7 @@ function printRecipes(list, title){
       ${r.source ? `<p class="pmeta">Kilde: ${esc(r.source)}</p>` : ''}</section>`;
   };
   const cover = list.length > 1 ? `<section class="prec pcover"><h1>${esc(title)}</h1>
-      <p class="pmeta">${plural(list.length, 'opskrift', 'opskrifter')} · Mine opskrifter</p>
+      <p class="pmeta">${plural(list.length, 'opskrift', 'opskrifter')} · Mike’s opskrifter</p>
       <ol class="toc">${list.map(r => `<li>${esc(r.title)}</li>`).join('')}</ol></section>` : '';
   $('#print').innerHTML = cover + list.map(one).join('');
   const prevTitle = document.title;
@@ -1237,7 +1240,7 @@ function printRecipes(list, title){
 
 /* ---------- import ---------- */
 async function importBundle(bundle){
-  if (!bundle || bundle.app !== 'mine-opskrifter' || !Array.isArray(bundle.recipes)) throw new Error('Filen er ikke fra Mine opskrifter');
+  if (!bundle || bundle.app !== 'mine-opskrifter' || !Array.isArray(bundle.recipes)) throw new Error('Filen er ikke fra Mike’s opskrifter');
   const map = {}; const toWrite = [];
   for (const x of bundle.recipes) {
     const dup = recipes.find(r => norm(r.title) === norm(x.title) && norm(r.ingredients) === norm(x.ingredients) && norm(r.steps) === norm(x.steps));
@@ -1281,7 +1284,7 @@ $('#impfile').addEventListener('change', async () => {
   let bundle;
   try { bundle = JSON.parse(await f.text()); } catch (e) { return toast('Filen kunne ikke læses'); }
   const n = bundle?.recipes?.length || 0;
-  if (!n || bundle.app !== 'mine-opskrifter') return toast('Filen er ikke fra Mine opskrifter');
+  if (!n || bundle.app !== 'mine-opskrifter') return toast('Filen er ikke fra Mike’s opskrifter');
   if (!confirm(`Importér ${plural(n, 'opskrift', 'opskrifter')} fra filen?`)) return;
   closeSheet(); busy(true, 'Importerer…');
   try {
@@ -1496,13 +1499,13 @@ async function renderShared(id){
   const main = b?.recipes?.find(x => x.key === b.main?.[0]);
   if (!main) {
     app.innerHTML = `<div class="empty"><div class="big">🤷</div><h3>Opskriften findes ikke længere</h3><p>Linket er måske blevet slået fra af den, der delte det.</p>
-      <p><a class="btn primary" href="#/" style="display:inline-block;text-decoration:none">Til Mine opskrifter</a></p></div>`;
+      <p><a class="btn primary" href="#/" style="display:inline-block;text-decoration:none">Til Mike’s opskrifter</a></p></div>`;
     return;
   }
   const parts = (main.parts || []).map(k => b.recipes.find(x => x.key === k)).filter(Boolean);
   const mine = user && s.owner === user.uid;
   const top = `<div class="sharetop"><div class="st"><b>📩 ${mine ? 'Sådan ser din delte opskrift ud' : 'En opskrift er delt med dig'}</b>
-      <span class="muted">${mine ? 'Alle med linket kan se den.' : 'Gem den, så har du den altid i Mine opskrifter.'}</span></div>
+      <span class="muted">${mine ? 'Alle med linket kan se den.' : 'Gem den, så har du den altid i Mike’s opskrifter.'}</span></div>
       ${mine ? (find(main.key) ? `<a class="btn sm" href="#/r/${main.key}" style="text-decoration:none">Åbn min opskrift</a>` : '')
              : `<button class="btn primary sm" id="sSave">＋ Gem i mine opskrifter</button>`}</div>`;
   app.innerHTML = recipeHtml(main, {
