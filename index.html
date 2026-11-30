@@ -1292,15 +1292,24 @@ $('#impfile').addEventListener('change', async () => {
 });
 
 /* ---------- scan opskrift med Gemini (Firebase AI Logic) ---------- */
-const AI_MODEL = 'gemini-3.8-flash';
-let aiModel = null;
-async function getModel(){
-  if (aiModel) return aiModel;
+/* Modeller i prioriteret rækkefølge – alle er gratis på Spark-planen.
+   Er den første overbelastet, prøver appen igen og derefter den næste. */
+const AI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash'];
+const AI_MODEL = AI_MODELS[0];
+const aiModels = {};
+let aiInst = null;
+async function getModel(name){
+  if (aiModels[name]) return aiModels[name];
   const { getAI, getGenerativeModel, GoogleAIBackend } = await import('https://www.gstatic.com/firebasejs/12.12.1/firebase-ai.js');
-  const ai = getAI(fb, { backend: new GoogleAIBackend() });
-  aiModel = getGenerativeModel(ai, { model: AI_MODEL, generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } });
-  return aiModel;
+  if (!aiInst) aiInst = getAI(fb, { backend: new GoogleAIBackend() });
+  aiModels[name] = getGenerativeModel(aiInst, { model: name, generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } });
+  return aiModels[name];
 }
+const errText = e => String(((e && e.code) || '') + ' ' + ((e && e.message) || e));
+const isBusy = e => /\[(500|502|503|504)\b|\b(500|503) \]|high demand|overloaded|UNAVAILABLE|try again later|DEADLINE_EXCEEDED|INTERNAL/i.test(errText(e));
+const isQuota = e => /\[429\b|\b429 \]|quota|RESOURCE_EXHAUSTED/i.test(errText(e));
+const isNoModel = e => /\[404\b|\b404 \]|NOT_FOUND|is not found|not supported for generateContent/i.test(errText(e));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 function scanPrompt(){
   return `Du er hjælper i en dansk opskrifts-app. Du får billeder (fx fotos af en kogebog, et opskriftskort, håndskrift eller et skærmbillede) eller tekst med en eller flere opskrifter.
 Udtræk hver opskrift præcist, som den står. Opfind ikke ingredienser, mængder eller trin. Ret kun åbenlyse stavefejl.
@@ -1317,12 +1326,27 @@ Regler:
 - Hører flere billeder til samme opskrift (fx side 1 og side 2), så saml dem til én opskrift.
 - Står der flere forskellige opskrifter, så returnér dem hver for sig. Er der ingen opskrift, så returnér {"recipes":[]}.`;
 }
-async function aiExtract({ images = [], text = '' }){
-  const model = await getModel();
+async function aiExtract({ images = [], text = '' }, onStatus){
   const parts = [{ text: scanPrompt() }];
   for (const d of images) parts.push({ inlineData: { mimeType: 'image/jpeg', data: d.split(',')[1] } });
   if (text) parts.push({ text: 'Opskriftstekst:\n' + text });
-  const res = await model.generateContent(parts);
+  let res = null, lastErr = null;
+  models: for (let mi = 0; mi < AI_MODELS.length; mi++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const model = await getModel(AI_MODELS[mi]);
+        res = await model.generateContent(parts);
+        break models;
+      } catch (e) {
+        lastErr = e;
+        console.warn('Gemini (' + AI_MODELS[mi] + ') fejlede:', errText(e));
+        if (isBusy(e) && attempt === 0) { onStatus && onStatus('Gemini har travlt – prøver igen…'); await sleep(2500); continue; }
+        if ((isBusy(e) || isQuota(e) || isNoModel(e)) && mi < AI_MODELS.length - 1) { onStatus && onStatus('Prøver en anden Gemini-model…'); continue models; }
+        throw e;
+      }
+    }
+  }
+  if (!res) throw lastErr;
   const raw = res.response.text().trim().replace(/^```(?:json)?\s*/i, '').replace(/```$/, '');
   const json = JSON.parse(raw);
   const list = Array.isArray(json) ? json : (json.recipes || []);
@@ -1343,17 +1367,20 @@ function aiErrInfo(e){
   if (/app[\s_-]?check|UNAUTHENTICATED|\b401\b/i.test(raw))
     return { stop, title: 'App Check blokerer scanningen', raw,
       text: 'Firebase App Check står på <b>Enforced</b> for Firebase AI Logic, så Gemini afviser appen.<br><br>Gå til Firebase-konsollen → <b>App Check</b> → fanen <b>APIs</b> → <b>Firebase AI Logic</b> og vælg <b>Unenforce</b>. Det kan tage et par minutter, før det virker.' };
-  if (/quota|\b429\b|RESOURCE_EXHAUSTED/i.test(raw))
+  if (isBusy(e))
+    return { stop, title: 'Gemini har travlt lige nu', raw,
+      text: 'Googles Gemini er overbelastet i øjeblikket. Det sker af og til og går over af sig selv – der er ikke noget galt med din opsætning.<br><br>Appen har allerede prøvet igen og med andre modeller. Prøv igen om et par minutter.' };
+  if (isQuota(e))
     return { stop, title: 'Dagens gratis forbrug er brugt', text: 'Gemini har et dagligt loft på den gratis plan. Prøv igen senere – typisk i morgen.', raw };
-  if (/api[-_ ]?not[-_ ]?enabled|SERVICE_DISABLED|has not been used|firebasevertexai|generativelanguage|firebaseml/i.test(raw))
+  if (/api[-_ ]?not[-_ ]?enabled|SERVICE_DISABLED|has not been used in project|API has not been used|is disabled\b/i.test(raw))
     return { stop, title: 'Firebase AI Logic er ikke slået til', raw,
       text: 'Gå til Firebase-konsollen → <b>AI Logic</b> → <b>Get started</b>, og vælg <b>Gemini Developer API</b>.' };
   if (/\b403\b|PERMISSION_DENIED|forbidden/i.test(raw))
     return { stop, title: 'Gemini afviste forespørgslen', raw,
       text: 'Tjek i Firebase-konsollen:<br>• <b>App Check → APIs → Firebase AI Logic</b> må ikke stå på <b>Enforced</b> (vælg <b>Unenforce</b>).<br>• <b>AI Logic</b> skal være slået til med <b>Gemini Developer API</b>.' };
-  if (/\b404\b|not found|is not supported|NOT_FOUND/i.test(raw))
-    return { stop, title: 'Gemini-modellen blev ikke fundet', raw,
-      text: `Modellen <b>${esc(AI_MODEL)}</b> svarede ikke. Den kan være udskiftet – sig til, så retter jeg den.` };
+  if (isNoModel(e))
+    return { stop, title: 'Gemini-modellerne blev ikke fundet', raw,
+      text: `Ingen af modellerne (${AI_MODELS.map(esc).join(', ')}) svarede. Google kan have udskiftet dem – sig til, så retter jeg det.` };
   if (/Failed to fetch|NetworkError|dynamically imported/i.test(raw))
     return { stop, title: 'Kunne ikke forbinde til Gemini', text: 'Tjek din internetforbindelse og prøv igen.', raw };
   if (e instanceof SyntaxError)
@@ -1386,7 +1413,7 @@ $('#scanfile').addEventListener('change', async () => {
     const imgs = [];
     for (const f of files) imgs.push(await compress(f, 2200));
     busy(true, '✨ Gemini læser opskriften…');
-    const found = await aiExtract({ images: imgs });
+    const found = await aiExtract({ images: imgs }, t => busy(true, '✨ ' + t));
     busy(false);
     if (!found.length) return toast('Jeg kunne ikke finde en opskrift på billedet – prøv et skarpere foto');
     applyScan(found[0], imgs, found.length);
@@ -1415,7 +1442,7 @@ function openTextScan(){
     if (!t) return toast('Indsæt først noget tekst');
     closeSheet(); busy(true, '✨ Gemini læser opskriften…');
     try {
-      const found = await aiExtract({ text: t });
+      const found = await aiExtract({ text: t }, m => busy(true, '✨ ' + m));
       busy(false);
       if (!found.length) return toast('Jeg kunne ikke finde en opskrift i teksten');
       applyScan(found[0], [], found.length);
@@ -1435,7 +1462,7 @@ async function bulkScan(files){
     busy(true, `✨ Læser billede ${i + 1} af ${files.length}…`);
     try {
       const img = await compress(files[i], 2200);
-      const found = await aiExtract({ images: [img] });
+      const found = await aiExtract({ images: [img] }, t => busy(true, `✨ Billede ${i + 1} af ${files.length}: ${t}`));
       if (!found.length) { failed++; continue; }
       const bundle = { app: 'mine-opskrifter', v: 1, main: [], categories: [], recipes: found.map((x, k) => ({
         key: 'scan' + i + '_' + k, ...x, tags: [...new Set([...x.tags, 'scannet'])], parts: [], source: '', thumb: null, dish: null, originals: [img] })) };
