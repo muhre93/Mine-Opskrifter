@@ -36,6 +36,13 @@ Radius: kort og fliser 16–20 px, knapper 14 px, chips og piller 999 px.
 Spacing-skala: 4 / 8 / 12 / 16 / 24 / 32.
 Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken og kokkehue-knappen.
 
+## Opskriftsvisningen – fokus på selve opskriften
+- Topbjælken på en opskrift har ‹ 🏠 til venstre og ☀️ (hold skærmen tændt, gul når den er slået til), ♡ (favorit, rød når den er slået til), ✏️ (rediger) og ⋯ til højre. ⋯ åbner Del/eksportér, Lav en kopi og Slet (rød, nederst).
+- Under titlen står kun én stille linje: kategori · tid · portioner.
+- Derefter billede, ingredienser, fremgangsmåde, noter og originalfotos.
+- Tags, "Bruges i" og kilde står som en lille grå sektion nederst.
+- Ingen knapper eller ekstra chips mellem titel og opskrift. Nye funktioner på en opskrift skal ind i ⋯-menuen, medmindre de bruges mens man laver mad.
+
 ## Signatur-greb
 - Bento-fliser i pastel med emoji, navn og antal
 - Store serif-trin-numre i accentblå (01, 02 …) med tynde streger imellem

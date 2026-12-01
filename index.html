@@ -221,11 +221,22 @@ span.chip{cursor:default}
 /* opskrift */
 .hero{margin:14px 0 0;border-radius:20px;height:min(34vh,380px);overflow:hidden;background:linear-gradient(135deg,var(--ph1),var(--ph2))}
 .hero img{width:100%;height:100%;display:block;object-fit:cover;cursor:zoom-in}
-.titlerow{display:flex;align-items:flex-start;gap:10px}
+.hicons{display:flex;align-items:center;gap:2px}
+.hicons .icon svg{width:23px;height:23px}
+#hwake.sun-on{background:var(--gold);color:var(--gold-ink)}
+#hfav.fav-on{color:#E0566F}
+#hfav.fav-on svg{fill:currentColor}
+.mlink{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.mlink:hover{color:var(--accent)}
+.meta .dot{opacity:.5}
+.rfoot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:grid;gap:6px}
+.rfoot .mlink{margin-right:8px}
+.rfoot a{color:var(--accent);text-decoration:none}
+.pop .pdanger{color:var(--danger)}
 .detail h2{font-size:38px;line-height:1.05;margin:4px 0 6px;flex:1;min-width:0}
 .favbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);margin-top:2px}
 .favbtn.on{background:#fde2e4;border-color:#f3a5ae}
-.meta{color:var(--muted);font-size:15px;display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.meta{color:var(--muted);font-size:15px;display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;align-items:center}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;
   padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
@@ -421,6 +432,12 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
     <button id="back" class="icon" aria-label="Tilbage" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button id="home" class="icon" aria-label="Til forsiden" title="Til forsiden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
     <h1 id="htitle">Mike’s opskrifter</h1>
+    <span class="hicons" id="hicons" hidden>
+      <button id="hwake" class="icon" aria-label="Hold skærmen tændt" title="Hold skærmen tændt" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="hfav" class="icon" aria-label="Gør til favorit" title="Favorit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+      <button id="hedit" class="icon" aria-label="Rediger opskrift" title="Rediger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button>
+      <button id="hmore" class="icon" aria-label="Flere valg" title="Flere valg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+    </span>
     <button id="gear" class="icon" aria-label="Indstillinger" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="sub" id="hsub" hidden>Hvad skal vi lave i dag?</div>
@@ -636,19 +653,23 @@ async function toggleWake(){
 // Telefonen slipper låsen, når appen er i baggrunden – tag den igen, når man kommer tilbage
 document.addEventListener('visibilitychange', () => { if (wantWake && document.visibilityState === 'visible' && !wakeLock) acquireWake(); });
 function syncWakeBtn(){
-  const b = $('#wake'); if (!b) return;
-  b.classList.toggle('on', wantWake);
-  b.querySelector('.wl').textContent = wantWake ? 'Skærmen holdes tændt' : 'Hold skærmen tændt';
+  const b = $('#hwake'); if (!b) return;
+  b.classList.toggle('sun-on', wantWake);
+  b.setAttribute('aria-pressed', String(wantWake));
+  b.title = wantWake ? 'Skærmen holdes tændt – tryk for at slå fra' : 'Hold skærmen tændt';
 }
+$('#hwake').onclick = toggleWake;
 function stopWake(){ wantWake = false; if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
-const wakePill = () => `<button class="pill" id="wake"><span class="sw"></span><span>☀️</span><span class="wl">Hold skærmen tændt</span></button>`;
 
 /* ---------- topbjælke ---------- */
 function chrome(view, title = 'Mike’s opskrifter'){
   document.body.className = 'v-' + view;
   $('#back').hidden = !['browse', 'detail', 'edit', 'shared'].includes(view) || (view === 'shared' && !user);
   $('#home').hidden = $('#back').hidden;
-  $('#gear').hidden = !user || !['home', 'browse', 'detail'].includes(view);
+  $('#gear').hidden = !user || !['home', 'browse'].includes(view);
+  // ☀️ ♡ ✏️ ⋯ på egen opskrift – kun ☀️ på en delt opskrift
+  $('#hicons').hidden = !['detail', 'shared'].includes(view);
+  ['#hfav', '#hedit', '#hmore'].forEach(x => { $(x).hidden = view !== 'detail'; });
   $('#hsub').hidden = view !== 'home';
   $('#searchwrap').hidden = view !== 'home';
   $('#fab').hidden = !['home', 'browse'].includes(view);
@@ -888,9 +909,9 @@ function openPopover(anchor, html){
 }
 function popOutside(e){
   if (e.target.closest('#pop')) return;
-  if (e.target.closest('#sortbtn')) { e.stopPropagation(); }
+  const anchor = e.target.closest('#sortbtn, #hmore');
   closePopover();
-  if (e.target.closest('#sortbtn')) { const b = e.target.closest('#sortbtn'); b.dataset.skip = '1'; setTimeout(() => delete b.dataset.skip, 400); }
+  if (anchor) { anchor.dataset.skip = '1'; setTimeout(() => delete anchor.dataset.skip, 400); }
 }
 function closePopover(){ const p = document.getElementById('pop'); if (p) p.remove(); document.removeEventListener('pointerdown', popOutside, true); }
 const isWide = () => matchMedia('(min-width:1024px)').matches;
@@ -1175,28 +1196,27 @@ function recipeHtml(r, o){
     + (ings.length ? `<section><h3>${o.parts.length ? 'Derudover' : 'Ingredienser'}</h3>${ingListHtml(ings, 'm', o.chk)}</section>` : '');
   const colB = (steps.length ? `<section><h3>Fremgangsmåde</h3>${stepsHtml(steps)}</section>` : '')
     + (r.notes ? `<section><h3>Noter</h3><div class="notes">${esc(r.notes)}</div></section>` : '')
-    + (o.extraB || '')
-    + (src ? `<section><h3>Kilde</h3><div>${srcHtml}</div></section>` : '');
-  const catChip = c => o.own
-    ? `<button class="chip cat-c" data-cat="${esc(c)}">${(categories.find(x => x.name === c) || {}).emoji || ''} ${esc(c)}</button>`
-    : `<span class="chip cat-c">${esc(c)}</span>`;
-  const tagChip = t => o.own ? `<button class="chip" data-tag="${esc(t)}">#${esc(t)}</button>` : `<span class="chip">#${esc(t)}</span>`;
-  const meta = [r.servings && '🍽 ' + esc(r.servings), r.time && '⏱ ' + esc(r.time)].filter(Boolean);
+    + (o.extraB || '');
+  const catLink = c => { const e = (categories.find(x => x.name === c) || {}).emoji || ''; const t = `${e ? e + ' ' : ''}${esc(c)}`;
+    return o.own ? `<button class="mlink" data-cat="${esc(c)}">${t}</button>` : `<span>${t}</span>`; };
+  const tagLink = t => o.own ? `<button class="mlink" data-tag="${esc(t)}">#${esc(t)}</button>` : `<span>#${esc(t)}</span>`;
+  const meta = [...(r.categories || []).map(catLink), r.time && '<span>⏱ ' + esc(r.time) + '</span>', r.servings && '<span>🍽 ' + esc(r.servings) + '</span>'].filter(Boolean);
+  const foot = [
+    (r.tags || []).length && `<div>${r.tags.map(tagLink).join(' ')}</div>`,
+    (o.usedIn || []).length && `<div>Bruges i: ${o.usedIn.map(u => `<a href="#/r/${u.id}">${esc(u.title)}</a>`).join(', ')}</div>`,
+    src && `<div>Kilde: ${srcHtml}</div>`
+  ].filter(Boolean);
   return `<article class="detail">
     ${o.top || ''}
-    <div class="titlerow"><h2>${esc(r.title)}</h2>${o.fav ? o.fav : ''}</div>
-    ${(r.categories || []).length ? `<div class="chips" style="margin:2px 0 0">${r.categories.map(catChip).join('')}</div>` : ''}
-    ${meta.length ? `<div class="meta">${meta.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
-    ${(r.tags || []).length ? `<div class="chips">${r.tags.map(tagChip).join('')}</div>` : ''}
+    <h2>${esc(r.title)}</h2>
+    ${meta.length ? `<div class="meta">${meta.join('<span class="dot">·</span>')}</div>` : ''}
     ${o.hero ? `<div class="hero"><img id="hero" src="${o.hero}" alt=""></div>` : ''}
-    <div class="tools">${o.tools}</div>
     <div class="cols ${colA ? '' : 'one'}"><div class="col-a">${colA}</div><div class="col-b">${colB}</div></div>
-    ${o.bottom || ''}
+    ${foot.length ? `<footer class="rfoot">${foot.join('')}</footer>` : ''}
   </article>`;
 }
 function bindRecipeCommon(ckey){
   syncWakeBtn();
-  $('#wake').onclick = toggleWake;
   app.querySelectorAll('.ings li[data-k]').forEach(li => li.onclick = () => {
     const k = li.dataset.k, s = checked.get(ckey) || new Set();
     s.has(k) ? s.delete(k) : s.add(k); checked.set(ckey, s); li.classList.toggle('done');
@@ -1210,20 +1230,11 @@ function renderDetail(r){
   const origs = r.originalIds || [];
   const extraB = (origs.length ? `<section><h3>Original opskrift</h3><div class="origs">${origs.map(id =>
         `<button class="og" data-id="${id}"><img data-img="${id}" alt="Original opskrift"></button>`).join('')}</div></section>` : '')
-    + (usedIn.length ? `<section><h3>Bruges i</h3><div class="chips" style="margin:0">${usedIn.map(u => `<a class="chip" href="#/r/${u.id}">🔗 ${esc(u.title)}</a>`).join('')}</div></section>` : '');
+    ;
   markOpened(r.id);
   const detailHtml = recipeHtml(r, {
-    own: true, parts, chk: checked.get(r.id) || new Set(), partHref: p => '#/r/' + p.id, extraB,
-    fav: `<button class="favbtn ${r.fav ? 'on' : ''}" id="fav" aria-label="${r.fav ? 'Fjern fra favoritter' : 'Gør til favorit'}" title="${r.fav ? 'Fjern fra favoritter' : 'Gør til favorit'}">${r.fav ? '❤️' : '🤍'}</button>`,
-    hero: r.dishId ? (imgCache.get(r.dishId) || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=') : null,
-    tools: wakePill()
-      + `<button class="pill" id="share">↗︎ Del / eksportér</button>`
-      + `<button class="pill" id="edit">✏️ Rediger</button>`,
-    bottom: `<div class="actions">
-        <button class="btn primary" id="edit2">✏️ Rediger</button>
-        <button class="btn" id="copy">📄 Lav en kopi</button>
-      </div>
-      <div class="delrow"><button class="linkdel" id="del">Slet opskrift</button></div>`
+    own: true, parts, chk: checked.get(r.id) || new Set(), partHref: p => '#/r/' + p.id, extraB, usedIn,
+    hero: r.dishId ? (imgCache.get(r.dishId) || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=') : null
   });
   if (isWide()) {
     const lpScroll = $('.lp')?.scrollTop || 0;
@@ -1235,14 +1246,23 @@ function renderDetail(r){
     if (sel && (sel.offsetTop < lpEl.scrollTop || sel.offsetTop > lpEl.scrollTop + lpEl.clientHeight - 60)) sel.scrollIntoView({ block: 'center' });
   } else app.innerHTML = detailHtml;
   bindRecipeCommon(r.id);
-  $('#share').onclick = () => openShareSheet(r);
-  $('#edit').onclick = $('#edit2').onclick = () => { location.hash = '#/edit/' + r.id; };
-  $('#copy').onclick = () => { location.hash = '#/copy/' + r.id; };
-  $('#del').onclick = () => deleteRecipe(r, usedIn);
-  $('#fav').onclick = async () => {
+  const syncFav = () => { const b = $('#hfav'); b.classList.toggle('fav-on', !!r.fav); b.setAttribute('aria-pressed', String(!!r.fav));
+    b.setAttribute('aria-label', r.fav ? 'Fjern fra favoritter' : 'Gør til favorit'); };
+  syncFav();
+  $('#hedit').onclick = () => { location.hash = '#/edit/' + r.id; };
+  $('#hmore').onclick = e => {
+    if (e.currentTarget.dataset.skip) return;
+    openPopover(e.currentTarget, `<button data-act="share"><span>↗︎</span>Del / eksportér</button>
+      <button data-act="copy"><span>📄</span>Lav en kopi</button>
+      <button data-act="del" class="pdanger"><span>🗑</span>Slet opskrift</button>`);
+    $('#pop').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+      closePopover();
+      ({ share: () => openShareSheet(r), copy: () => { location.hash = '#/copy/' + r.id; }, del: () => deleteRecipe(r, usedIn) })[b.dataset.act]();
+    });
+  };
+  $('#hfav').onclick = async () => {
     const on = !r.fav;
-    r.fav = on;
-    const b = $('#fav'); b.classList.toggle('on', on); b.textContent = on ? '❤️' : '🤍';
+    r.fav = on; syncFav();
     toast(on ? 'Tilføjet til favoritter ❤️' : 'Fjernet fra favoritter');
     try { await w(setDoc(doc(recCol(), r.id), { fav: on }, { merge: true })); }
     catch (e) { toast('Fejl: ' + e.message); }
@@ -1702,7 +1722,7 @@ async function renderShared(id){
              : `<button class="btn primary sm" id="sSave">＋ Gem i mine opskrifter</button>`}</div>`;
   app.innerHTML = recipeHtml(main, {
     own: false, parts, chk: checked.get('s' + id) || new Set(), partHref: null, top,
-    hero: main.dish || main.thumb || null, tools: wakePill()
+    hero: main.dish || main.thumb || null
   });
   bindRecipeCommon('s' + id);
   const hero = $('#hero'); if (hero) hero.onclick = () => openLightbox(hero.src);
