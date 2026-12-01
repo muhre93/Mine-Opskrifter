@@ -7,8 +7,8 @@
 <meta name="description" content="Mine egne opskrifter – altid med i lommen">
 <meta property="og:title" content="Mike’s opskrifter">
 <meta property="og:description" content="En opskrift er blevet delt med dig 🍲">
-<meta name="theme-color" content="#fbf5ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F8FD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mike’s opskrifter">
@@ -18,32 +18,39 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbf5ec; --card:#fffdf9; --ink:#2d2420; --muted:#85766b; --line:#eadfd2;
-  --accent:#c2562d; --accent-soft:#f6dccd; --gold:#e9a23b; --accent-ink:#ffffff;
-  --chip:#f4e7d8; --danger:#b3261e; --ph1:#f8dcbc; --ph2:#efb48b;
-  --shadow:0 1px 3px rgba(80,50,20,.06),0 8px 22px rgba(80,50,20,.08);
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* Himmel – se DESIGN.md */
+  --bg:#F4F8FD; --card:#FFFFFF; --ink:#172433; --muted:#5D6E85; --line:#DCE6F3;
+  --accent:#2F6BC6; --accent-hover:#2559A8; --accent-soft:#D6E5F8; --gold:#FFD76A; --gold-ink:#3D2E05; --accent-ink:#ffffff;
+  --chip:#E9F0F9; --danger:#C2364F; --ph1:#E6EEF8; --ph2:#D6E5F8; --hdr:64px;
+  --shadow:0 1px 2px rgba(23,36,51,.05),0 6px 18px rgba(23,36,51,.06);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* pastel pr. kategori (baggrund / tekst) */
+  --p0:#D6E5F8; --p0t:#1D3A63; --p1:#FFF1C9; --p1t:#5A4506; --p2:#E3F3EA; --p2t:#1E4B33; --p3:#FDE7EC; --p3t:#6B2236;
+  --p4:#ECE8F8; --p4t:#3A2C6B; --p5:#FFE9D6; --p5t:#5E3210; --p6:#DFF1F1; --p6t:#1C4A4A; --p7:#E9F0DC; --p7t:#33421A;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#191513; --card:#241e1a; --ink:#f4ece4; --muted:#ab9c90; --line:#382f29;
-    --accent:#e5784b; --accent-soft:#4a2d20; --gold:#f0b453; --accent-ink:#1a1411;
-    --chip:#2f251e; --danger:#ff8a80; --ph1:#4a3424; --ph2:#64402a;
-    --shadow:0 1px 2px rgba(0,0,0,.3);
+    --bg:#0E141C; --card:#16202B; --ink:#E8EEF6; --muted:#93A3B8; --line:#243243;
+    --accent:#7FA8EE; --accent-hover:#9DBDF3; --accent-soft:#1F3352; --gold:#E9C25A; --gold-ink:#2E2304; --accent-ink:#0E141C;
+    --chip:#1B2735; --danger:#FF8FA3; --ph1:#1B2735; --ph2:#22344B;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+    --p0:#1C2B40; --p0t:#BFD6F5; --p1:#3A3215; --p1t:#F5E2A3; --p2:#183326; --p2t:#BFE6CF; --p3:#3B1E27; --p3t:#F5C4D0;
+    --p4:#29243F; --p4t:#D6CCF5; --p5:#3D2A1A; --p5t:#F7CFAE; --p6:#173535; --p6t:#BCE6E6; --p7:#283219; --p7t:#D3E3B5;
   }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{--maxw:760px;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);
   padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-body.v-list,body.v-detail,body.v-shared{--maxw:1100px}
+body.v-home,body.v-browse,body.v-detail,body.v-shared{--maxw:1100px}
+@media (min-width:1024px){body.v-browse,body.v-detail{--maxw:1440px}}
 button{font:inherit;color:inherit}
 a{color:var(--accent)}
-h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0}
 
 /* header */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);
@@ -51,7 +58,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
   padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;gap:6px;max-width:var(--maxw);margin:0 auto;min-height:40px}
 .bar h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.v-list .bar h1{font-size:30px;line-height:1.1}
+body.v-home .bar h1{font-size:34px;line-height:1.05}
 .sub{max-width:var(--maxw);margin:2px auto 0;color:var(--muted);font-size:15px}
 .icon{background:none;border:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
 .icon:active{background:var(--chip)}
@@ -64,13 +71,13 @@ body.v-list .bar h1{font-size:30px;line-height:1.1}
 main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
 
 /* banner */
-.banner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--accent),#d9773f);color:#fff;
-  border-radius:18px;padding:12px 12px 12px 14px;margin:6px 0 14px;box-shadow:var(--shadow)}
+.banner{display:flex;align-items:center;gap:12px;background:var(--accent-soft);color:var(--ink);
+  border-radius:18px;padding:12px 12px 12px 14px;margin:22px 0 14px}
 .banner .bi{font-size:26px}
 .banner .bt{flex:1;line-height:1.3;font-size:14px}
 .banner .bt b{display:block;font-size:15px}
-.banner .btn{background:#fff;color:#a8431f;border:0;padding:8px 14px}
-.banner .bx{background:none;border:0;color:#fff;opacity:.8;font-size:16px;padding:4px 6px;cursor:pointer}
+.banner .btn{background:var(--accent);color:var(--accent-ink);border:0;padding:8px 14px}
+.banner .bx{background:none;border:0;color:var(--muted);font-size:16px;padding:4px 6px;cursor:pointer}
 
 /* kategorier */
 .cats{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 12px;padding:2px 16px 6px;scrollbar-width:none}
@@ -106,17 +113,102 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
 .rimg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .badge{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
 .rbody{padding:10px 12px 12px}
-.rt{font-family:var(--serif);font-weight:650;font-size:17px;line-height:1.2}
+.rt{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15}
 .rm{color:var(--muted);font-size:13px;margin-top:4px}
 .hint{font-size:12.5px;margin-top:4px;color:var(--accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 .empty .big{font-size:56px;line-height:1}
 .empty h3{color:var(--ink);font-size:22px;margin:12px 0 4px}
 
-#fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));height:58px;padding:0 22px 0 18px;border-radius:999px;
-  border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;
-  box-shadow:0 8px 22px rgba(194,86,45,.4);cursor:pointer;z-index:20}
-#fab span{font-size:28px;line-height:1;margin-top:-3px}
+/* lille rund knap med kokkehue – tilføj opskrift */
+#fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;
+  border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(47,107,198,.35);cursor:pointer;z-index:20;transition:transform .15s}
+#fab:hover{background:var(--accent-hover)}
+#fab:active{transform:scale(.94)}
+#fab svg{width:27px;height:27px}
+#fab .fplus{position:absolute;top:-3px;right:-3px;width:23px;height:23px;border-radius:50%;background:var(--gold);color:var(--gold-ink);
+  border:2px solid var(--bg);font:700 15px/1 var(--sans);display:grid;place-items:center}
+
+/* pastel-farver pr. kategori */
+.pal-0{background:var(--p0);color:var(--p0t)} .pal-1{background:var(--p1);color:var(--p1t)} .pal-2{background:var(--p2);color:var(--p2t)} .pal-3{background:var(--p3);color:var(--p3t)}
+.pal-4{background:var(--p4);color:var(--p4t)} .pal-5{background:var(--p5);color:var(--p5t)} .pal-6{background:var(--p6);color:var(--p6t)} .pal-7{background:var(--p7);color:var(--p7t)}
+
+/* forside */
+.hsec{margin-top:18px}
+.hsec>h3{font-size:24px;margin:0 0 10px}
+.recent{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;scroll-padding-inline:16px}
+.recent::-webkit-scrollbar{display:none}
+.rc{flex:none;width:128px;text-decoration:none;color:inherit}
+.rci{height:96px;border-radius:16px;overflow:hidden;background:var(--ph1);display:grid;place-items:center;font-size:30px}
+.rci img{width:100%;height:100%;object-fit:cover}
+.rcn{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:10px}
+@media (min-width:600px){.bento{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:104px}}
+.tile{border-radius:20px;padding:12px 14px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile b{font-weight:600;font-size:16px;line-height:1.2}
+.tile .te{font-size:22px;line-height:1}
+.tile .tn{font-size:13px;font-weight:600;opacity:.8}
+.tile.fav{grid-row:span 2;background:var(--accent-soft);color:var(--ink)}
+.tile.fav b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.tile.fav .tb{display:flex;flex-direction:column;gap:2px}
+.tile.fav .tn{color:var(--accent);opacity:1;font-size:15px}
+.fthumbs{display:flex}
+.fthumbs img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid var(--accent-soft);margin-right:-12px}
+.tile.all{background:var(--card);border:1px solid var(--line);color:var(--accent)}
+.tile.all .tn{opacity:1}
+.tile.edit{background:none;border:1.5px dashed var(--line);color:var(--muted);font-size:14px;font-weight:600;justify-content:center;align-items:center}
+
+/* lister (mikrokort) */
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  text-decoration:none;color:inherit;transition:background .12s,border-color .12s}
+.row:hover{border-color:var(--accent-soft)}
+.row.sel{background:var(--accent-soft);border-color:var(--accent-soft)}
+.rth{width:64px;height:64px;border-radius:12px;flex:none;overflow:hidden;background:var(--ph1);display:grid;place-items:center;font-size:26px}
+.rth img{width:100%;height:100%;object-fit:cover}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rtx b{font-weight:600;font-size:16px;line-height:1.25}
+.rtx small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtx small.hint{color:var(--accent)}
+.rfav{color:#E0566F;font-size:18px;padding:0 4px}
+.rlink{font-size:14px;opacity:.7}
+.lsearch{position:relative;margin:4px 0 12px}
+.lsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.lsearch input{width:100%;font:inherit;font-size:16px;padding:11px 12px 11px 38px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.lsearch input:focus{border-color:var(--accent)}
+.cchips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 2px;padding:2px 16px 6px;scrollbar-width:none}
+.cchips::-webkit-scrollbar{display:none}
+.cchip{flex:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cchip.favn{color:#C23D57}
+.cchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* tre paneler (tablet/computer) */
+.shell{display:grid;gap:24px;align-items:start}
+.shell.two{grid-template-columns:210px minmax(0,1fr)}
+.shell.three{grid-template-columns:220px 340px minmax(0,1fr)}
+.side,.shell.three .lp{position:sticky;top:calc(var(--hdr) + 8px);max-height:calc(100vh - var(--hdr) - 16px);overflow:auto;scrollbar-width:thin}
+.side{display:flex;flex-direction:column;gap:2px;padding-bottom:12px}
+.snav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500;background:none;border:0;font:inherit;cursor:pointer;text-align:left}
+.snav:hover{background:var(--chip)}
+.snav .se{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+.snav.pal-0,.snav.pal-1,.snav.pal-2,.snav.pal-3,.snav.pal-4,.snav.pal-5,.snav.pal-6,.snav.pal-7{background:none;color:var(--ink)}
+.snav.pal-0 .se{background:var(--p0)} .snav.pal-1 .se{background:var(--p1)} .snav.pal-2 .se{background:var(--p2)} .snav.pal-3 .se{background:var(--p3)}
+.snav.pal-4 .se{background:var(--p4)} .snav.pal-5 .se{background:var(--p5)} .snav.pal-6 .se{background:var(--p6)} .snav.pal-7 .se{background:var(--p7)}
+.snav.favn .se{background:#FBE3E8;color:#C23D57} .snav .se{background:var(--chip)}
+.snav .sl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snav .sn{color:var(--muted);font-size:13px}
+.snav.on{background:var(--accent-soft)!important;color:var(--ink);font-weight:600}
+.snav.ghost{color:var(--muted);font-size:14px;margin-top:6px}
+.sdiv{height:1px;background:var(--line);margin:6px 4px}
+.shell .lp{min-width:0}
+.dp{min-width:0}
+.dpempty{min-height:50vh;display:grid;place-content:center;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:24px}
+.dpempty .big{font-size:48px}
+@media (prefers-color-scheme: dark){.snav.favn .se{background:#3B1E27;color:#F5C4D0}.rfav{color:#F08CA0}.cchip.favn{color:#F08CA0}}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -130,23 +222,23 @@ span.chip{cursor:default}
 .hero{margin:14px 0 0;border-radius:20px;height:min(34vh,380px);overflow:hidden;background:linear-gradient(135deg,var(--ph1),var(--ph2))}
 .hero img{width:100%;height:100%;display:block;object-fit:cover;cursor:zoom-in}
 .titlerow{display:flex;align-items:flex-start;gap:10px}
-.detail h2{font-size:30px;line-height:1.15;margin:4px 0 6px;flex:1;min-width:0}
+.detail h2{font-size:38px;line-height:1.05;margin:4px 0 6px;flex:1;min-width:0}
 .favbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);margin-top:2px}
 .favbtn.on{background:#fde2e4;border-color:#f3a5ae}
 .meta{color:var(--muted);font-size:15px;display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;
   padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
-.pill.on{background:var(--gold);color:#2d2420;border-color:var(--gold)}
+.pill.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 .sw{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex:none}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.pill.on .sw{background:#2d2420}
+.pill.on .sw{background:var(--gold-ink)}
 .pill.on .sw::after{left:16px}
 .sharetop{background:var(--accent-soft);border-radius:18px;padding:12px 14px;margin:6px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sharetop .st{flex:1;min-width:180px;line-height:1.35}
 .sharetop .st b{display:block}
 section{margin-top:26px}
-section>h3{font-size:20px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+section>h3{font-size:24px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
 section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted)}
 .ings{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden}
 .ings li{padding:12px 14px 12px 46px;border-top:1px solid var(--line);position:relative;cursor:pointer;user-select:none}
@@ -157,9 +249,10 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
 .ings li.sub{font-weight:700;padding-left:14px;cursor:default;background:var(--chip);font-size:14px}
 .ings li.sub::before{display:none}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px;min-height:34px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;
-  background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 50px;min-height:34px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.steps li:last-child{border-bottom:0;margin-bottom:0}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-6px;
+  font-family:var(--serif);color:var(--accent);font-size:32px;line-height:1}
 .notes{white-space:pre-wrap;background:var(--chip);border-radius:18px;padding:14px 16px;border-left:4px solid var(--gold)}
 .origs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 .og{border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;aspect-ratio:3/4;background:var(--chip);cursor:zoom-in}
@@ -181,8 +274,9 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
 .delrow{margin-top:26px;text-align:center}
 .linkdel{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
 .linkdel:hover{color:var(--danger)}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:700}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:600}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn.danger{color:var(--danger)}
 .btn.sm{padding:8px 12px;font-size:14px;border-radius:12px}
 .btn:disabled{opacity:.6}
@@ -196,7 +290,7 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
 @media (orientation:landscape) and (max-height:540px){
   header{position:relative}
   #hsub{display:none!important}
-  body.v-list .bar h1{font-size:24px}
+  body.v-home .bar h1{font-size:26px}
   .hero{height:48vh}
 }
 
@@ -227,18 +321,18 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
 /* login */
 .login{max-width:380px;margin:6vh auto 0;text-align:center}
 .login img{width:96px;height:96px;border-radius:24px;box-shadow:var(--shadow)}
-.login h2{font-size:34px;margin:16px 0 4px}
+.login h2{font-size:42px;margin:16px 0 4px}
 .gbtn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:14px 24px;font-size:16px}
 
 /* bundpanel */
 #sheet{position:fixed;inset:0;z-index:40}
-#sheet .bg{position:absolute;inset:0;background:rgba(20,12,8,.45)}
+#sheet .bg{position:absolute;inset:0;background:rgba(14,20,28,.45)}
 #sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);
   border-radius:24px 24px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;
   animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
-.pop{position:absolute;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(40,20,10,.18);padding:6px;min-width:250px;animation:fadein .12s ease-out}
+.pop{position:absolute;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(23,36,51,.18);padding:6px;min-width:250px;animation:fadein .12s ease-out}
 .pop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:600;font-size:15px}
 .pop button:hover{background:var(--chip)}
 .pop button.sel{color:var(--accent)}
@@ -257,7 +351,7 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
 .aierr code{display:block;white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:10px;padding:10px;margin-top:6px;font-size:12px}
 .grecaptcha-badge{visibility:hidden}
 
-.sh{font-size:22px;margin:6px 0 12px}
+.sh{font-size:26px;margin:6px 0 12px}
 .sh2{font-size:17px;margin:22px 0 8px}
 .opts{display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;width:100%}
@@ -314,7 +408,7 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
   .prec li.psub{list-style:none;margin:6pt 0 2pt -14pt;font-weight:bold}
   .prec ol{padding-left:16pt;margin:0}
   .prec ol li{margin-bottom:5pt}
-  .pnotes{border-left:3pt solid #e9a23b;padding-left:8pt;font-style:italic;white-space:pre-wrap}
+  .pnotes{border-left:3pt solid #2F6BC6;padding-left:8pt;font-style:italic;white-space:pre-wrap}
   .pcover{padding-top:30mm}
   .pcover h1{font-size:34pt}
   .toc{columns:2;font-size:12pt;margin-top:20pt}
@@ -336,7 +430,7 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
   </div>
 </header>
 <main id="app"><p class="muted">Indlæser…</p></main>
-<button id="fab" aria-label="Ny opskrift" hidden><span>+</span>Ny opskrift</button>
+<button id="fab" aria-label="Tilføj opskrift" title="Tilføj opskrift" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><span class="fplus" aria-hidden="true">+</span></button>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="impfile" accept=".json,application/json" hidden>
 <input type="file" id="scanfile" accept="image/*" multiple hidden>
@@ -392,7 +486,7 @@ let allowLeave = false;
 let pendingDraft = null, draftChecked = false, draftT = null;
 let ed = null;
 let pickTarget = null;
-let listScroll = 0, lastRoute = null;
+let lastRoute = null;
 let wakeLock = null, wantWake = false;
 let sheetRefresh = null;
 let deferredPrompt = null;
@@ -416,7 +510,7 @@ const setRef = () => doc(db, 'users', user.uid, 'settings', 'main');
 const catEmoji = r => (categories.find(c => (r.categories || []).includes(c.name)) || {}).emoji || '🍲';
 const thumbHtml = r => `<div class="th">${r.thumb ? `<img src="${r.thumb}" alt="">` : catEmoji(r)}</div>`;
 const shareUrl = id => location.origin + location.pathname + '#/s/' + id;
-const fileName = t => (String(t).replace(/[\\/:*?"<>|#]+/g, '').trim() || 'opskrifter') + ' - Mike’s opskrifter.json';
+const fileName = t => (String(t).replace(/[\\/:*?"<>|#]+/g, '').trim() || 'opskrifter') + ' - Mikes opskrifter.json';
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); }
 function busy(on, txt = 'Gemmer…'){ const b = $('#busy'); b.textContent = txt; b.hidden = !on; }
 // Offline: Firestore køer skrivningen lokalt – vent kun på serveren når vi er online
@@ -443,7 +537,7 @@ const isStandalone = () => matchMedia('(display-mode: standalone)').matches || n
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const showBanner = () => !isStandalone() && !lsGet('installDismissed');
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
-window.addEventListener('appinstalled', () => { deferredPrompt = null; lsSet('installDismissed', '1'); toast('Appen er lagt på din hjemmeskærm 🎉'); if (route() === '#/') renderList(); });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; lsSet('installDismissed', '1'); toast('Appen er lagt på din hjemmeskærm 🎉'); if (route() === '#/') render(); });
 const SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 async function install(){
   if (isStandalone()) { openSheet('<h3 class="sh">Allerede installeret ✓</h3><p>Du bruger allerede Mike’s opskrifter som app.</p>'); return; }
@@ -552,12 +646,12 @@ const wakePill = () => `<button class="pill" id="wake"><span class="sw"></span><
 /* ---------- topbjælke ---------- */
 function chrome(view, title = 'Mike’s opskrifter'){
   document.body.className = 'v-' + view;
-  $('#back').hidden = !['detail', 'edit', 'shared'].includes(view) || (view === 'shared' && !user);
+  $('#back').hidden = !['browse', 'detail', 'edit', 'shared'].includes(view) || (view === 'shared' && !user);
   $('#home').hidden = $('#back').hidden;
-  $('#gear').hidden = !user || !['list', 'detail'].includes(view);
-  $('#hsub').hidden = view !== 'list';
-  $('#searchwrap').hidden = view !== 'list';
-  $('#fab').hidden = view !== 'list';
+  $('#gear').hidden = !user || !['home', 'browse', 'detail'].includes(view);
+  $('#hsub').hidden = view !== 'home';
+  $('#searchwrap').hidden = view !== 'home';
+  $('#fab').hidden = !['home', 'browse'].includes(view);
   $('#htitle').textContent = title;
 }
 /* Tilbage går ét skridt tilbage i appen – fx fra Lux Bløddej tilbage til Kaffebrød.
@@ -579,7 +673,7 @@ $('#back').onclick = () => {
 $('#home').onclick = () => { if (editRoute) leaveEdit('#/'); else location.hash = '#/'; };
 $('#fab').onclick = () => { location.hash = '#/new'; };
 $('#gear').onclick = () => openSettings();
-searchEl.addEventListener('input', () => { if (route() === '#/') renderList(); });
+searchEl.addEventListener('input', () => { if (route() === '#/') renderHome(); });
 
 /* ---------- ikke-gemte ændringer ---------- */
 function formFields(){
@@ -677,8 +771,16 @@ function render(){
     if (!r) { app.innerHTML = loaded ? '<p class="muted">Opskriften findes ikke.</p>' : '<p class="muted">Indlæser…</p>'; return; }
     return renderDetail(r);
   }
-  chrome('list');
-  renderList();
+  if ((m = h.match(/^#\/c\/(.+)$/))) {
+    const key = m[1];
+    const next = key === '_favoritter' ? FAV : key === '_alle' ? null : decodeURIComponent(key);
+    if (next !== activeCat) { browseQ = ''; }
+    activeCat = next; lsSet('activeCat', activeCat);
+    chrome('browse', catLabel());
+    return renderBrowse();
+  }
+  chrome('home');
+  renderHome();
 }
 window.addEventListener('hashchange', () => {
   const h = route();
@@ -692,15 +794,17 @@ window.addEventListener('hashchange', () => {
   allowLeave = false;
   syncDepth();
   closePopover();
-  if (lastRoute === '#/') listScroll = window.scrollY;
+  const listy = x => x === '#/' || /^#\/c\//.test(x);
+  if (listy(lastRoute)) scrollPos[lastRoute] = window.scrollY;
   // Går man fra forsiden ind i en opskrift (eller videre), tømmes søgningen,
   // så forsiden er "ren", når man kommer tilbage
-  if (lastRoute === '#/' && h !== '#/' && searchEl.value) { searchEl.value = ''; listScroll = 0; }
+  if (lastRoute === '#/' && h !== '#/' && searchEl.value) { searchEl.value = ''; scrollPos['#/'] = 0; }
+  if (h === '#/') browseQ = '';
   if (!/^#\/(r|s)\//.test(h)) stopWake();
   closeSheet();
   render();
-  if (h === '#/') requestAnimationFrame(() => window.scrollTo(0, listScroll));
-  else window.scrollTo(0, 0);
+  if (listy(h)) { const y = scrollPos[h] || 0; requestAnimationFrame(() => window.scrollTo(0, y)); }
+  else if (!(isWide() && /^#\/r\//.test(h) && /^#\/(r|c)\//.test(lastRoute))) window.scrollTo(0, 0);
   lastRoute = h;
 });
 
@@ -756,7 +860,7 @@ function sortList(res){
 const isDesk = () => matchMedia('(min-width:760px) and (hover:hover) and (pointer:fine)').matches;
 const SORT_ICONS = { az: '🔤', new: '🆕', upd: '✏️', open: '🕘' };
 function openSortSheet(e){
-  const pick = k => { sortBy = k; lsSet('sort', sortBy); closePopover(); closeSheet(); renderList(); };
+  const pick = k => { sortBy = k; lsSet('sort', sortBy); closePopover(); closeSheet(); render(); };
   if (isDesk() && e?.currentTarget) {
     // Computer: lille menu lige under knappen
     if ($('#pop')) return closePopover();
@@ -789,15 +893,18 @@ function popOutside(e){
   if (e.target.closest('#sortbtn')) { const b = e.target.closest('#sortbtn'); b.dataset.skip = '1'; setTimeout(() => delete b.dataset.skip, 400); }
 }
 function closePopover(){ const p = document.getElementById('pop'); if (p) p.remove(); document.removeEventListener('pointerdown', popOutside, true); }
-function renderList(){
-  const terms = norm(searchEl.value.trim()).split(/\s+/).filter(Boolean);
-  if (activeCat && activeCat !== FAV && categories.length && !categories.some(c => c.name === activeCat)) { activeCat = null; lsSet('activeCat', null); }
-  const pool = activeCat === FAV ? recipes.filter(r => r.fav)
-    : activeCat ? recipes.filter(r => (r.categories || []).includes(activeCat)) : recipes;
-  const catLabel = activeCat === FAV ? 'Favoritter' : activeCat;
+const isWide = () => matchMedia('(min-width:1024px)').matches;
+const isMid = () => matchMedia('(min-width:760px)').matches;
+const catKey = n => encodeURIComponent(n);
+const catLabel = () => activeCat === FAV ? 'Favoritter' : activeCat || 'Alle opskrifter';
+const catPal = name => { const i = categories.findIndex(c => c.name === name); return 'pal-' + ((i < 0 ? 0 : i + 1) % 8); };
+const scrollPos = {};
+let browseQ = '';
+
+// Søgning på tværs af titel, ingredienser, tags, trin, noter og delopskrifter
+function searchRecipes(pool, terms){
   const res = [];
   for (const r of pool) {
-    if (!terms.length) { res.push({ r }); continue; }
     const parts = (r.parts || []).map(find).filter(Boolean);
     const f = {
       title: norm(r.title), tags: norm([...(r.tags || []), ...(r.categories || [])].join(' ')), ing: norm(r.ingredients),
@@ -819,55 +926,131 @@ function renderList(){
     }
     res.push({ r, score, hint });
   }
-  if (terms.length) res.sort((a, b) => b.score - a.score);
-  else sortList(res);
+  return res.sort((a, b) => b.score - a.score);
+}
+const termsOf = q => norm(String(q || '').trim()).split(/\s+/).filter(Boolean);
 
-  const banner = showBanner() ? `<div class="banner"><div class="bi">📲</div>
+// Mikrokort i listerne: billede, titel, tid og kategori, hjerte
+function rowHtml(r, hint, sel){
+  const meta = [r.time && '⏱ ' + esc(r.time), (r.categories || []).map(esc).join(', ')].filter(Boolean).join(' · ');
+  return `<a class="row ${sel ? 'sel' : ''}" href="#/r/${r.id}">
+    <div class="rth">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div>
+    <div class="rtx"><b>${esc(r.title)}</b>${meta ? `<small>${meta}</small>` : ''}${hint ? `<small class="hint">🔎 ${esc(hint)}</small>` : ''}</div>
+    ${r.fav ? '<span class="rfav" aria-label="Favorit">♥</span>' : ''}${(r.parts || []).length ? `<span class="rlink" title="Består af ${r.parts.length} opskrifter">🔗</span>` : ''}
+  </a>`;
+}
+const emptyHtml = (big, h, p) => `<div class="empty"><div class="big">${big}</div><h3>${h}</h3><p>${p}</p></div>`;
+const bannerHtml = () => showBanner() ? `<div class="banner"><div class="bi">📲</div>
     <div class="bt"><b>Få appen på din telefon</b>Læg Mike’s opskrifter på hjemmeskærmen</div>
     <button class="btn sm" id="bInst">Tilføj</button><button class="bx" id="bX" aria-label="Luk">✕</button></div>` : '';
-  const cats = `<div class="cats">
-    <button class="cat fav ${activeCat === FAV ? 'on' : ''}" data-c="${FAV}">❤️ Favoritter</button>
-    <button class="cat ${!activeCat ? 'on' : ''}" data-c="">Alle</button>
-    ${categories.map(c => `<button class="cat ${activeCat === c.name ? 'on' : ''}" data-c="${esc(c.name)}">${c.emoji} ${esc(c.name)}</button>`).join('')}
-    <button class="cat ghost" id="editcats">✏️ Kategorier</button></div>`;
-
-  let body;
-  if (!recipes.length) {
-    body = loaded
-      ? `<div class="empty"><div class="big">🧑‍🍳</div><h3>Din kogebog er tom</h3><p>Tryk på <b>Ny opskrift</b> for at tilføje din første.</p></div>`
-      : '<p class="muted">Indlæser…</p>';
-  } else if (!res.length) {
-    body = activeCat === FAV && !terms.length
-      ? `<div class="empty"><div class="big">🤍</div><h3>Ingen favoritter endnu</h3><p>Tryk på hjertet ved en opskrift for at samle den her.</p></div>`
-      : `<div class="empty"><div class="big">🔍</div><h3>Intet fundet</h3><p>${terms.length ? 'Ingen opskrifter matcher din søgning' : 'Der er ingen opskrifter i denne kategori endnu'}.</p></div>`;
-  } else {
-    body = `<div class="listhead"><span>${plural(res.length, 'opskrift', 'opskrifter')}${catLabel ? ' i ' + esc(catLabel) : ''}</span>
-        <span class="lhr">${terms.length ? '' : `<button class="linkbtn" id="sortbtn">↕︎ ${SORTS[sortBy]}</button>`}
-        <button class="linkbtn" id="exp">⬇︎ Eksportér</button></span></div>
-      <div class="grid">${res.map(({ r, hint }) => {
-        const meta = [r.time && '⏱ ' + esc(r.time), (r.categories || []).map(esc).join(', ')].filter(Boolean).join(' · ');
-        return `<a class="rcard" href="#/r/${r.id}">
-          <div class="rimg">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : catEmoji(r)}
-            ${(r.parts || []).length ? `<span class="badge">🔗 ${r.parts.length}</span>` : ''}
-            ${r.fav ? '<span class="favbadge">❤️</span>' : ''}</div>
-          <div class="rbody">
-            <div class="rt">${esc(r.title)}</div>
-            ${meta ? `<div class="rm">${meta}</div>` : ''}
-            ${hint ? `<div class="hint">🔎 ${esc(hint)}</div>` : ''}
-          </div>
-        </a>`; }).join('')}</div>`;
-  }
-  app.innerHTML = banner + cats + body;
-
-  app.querySelectorAll('.cat[data-c]').forEach(b => b.onclick = () => {
-    activeCat = b.dataset.c || null; lsSet('activeCat', activeCat); renderList();
-  });
-  $('#editcats').onclick = openSettings;
-  const ex = $('#exp'); if (ex) ex.onclick = () => openExportSheet(res.map(x => x.r), catLabel || (terms.length ? 'Søgeresultat' : 'Alle opskrifter'));
-  const sb = $('#sortbtn'); if (sb) sb.onclick = e => { if (sb.dataset.skip) return; openSortSheet(e); };
+function bindBanner(){
   const bi = $('#bInst'); if (bi) bi.onclick = install;
-  const bx = $('#bX'); if (bx) bx.onclick = () => { lsSet('installDismissed', '1'); renderList(); };
+  const bx = $('#bX'); if (bx) bx.onclick = () => { lsSet('installDismissed', '1'); render(); };
 }
+
+/* ---------- forside (bento) ---------- */
+function renderHome(){
+  if (!loaded && !recipes.length) { app.innerHTML = '<p class="muted">Indlæser…</p>'; return; }
+  const terms = termsOf(searchEl.value);
+  if (terms.length) {
+    const res = searchRecipes(recipes, terms);
+    app.innerHTML = `<div class="listhead"><span>${plural(res.length, 'opskrift', 'opskrifter')} fundet</span>
+        ${res.length ? '<button class="linkbtn" id="exp">⬇︎ Eksportér</button>' : ''}</div>`
+      + (res.length ? `<div class="rows">${res.map(x => rowHtml(x.r, x.hint)).join('')}</div>`
+                    : emptyHtml('🔍', 'Intet fundet', 'Prøv et andet ord – du kan søge i titler, ingredienser, trin og tags.'));
+    const ex = $('#exp'); if (ex) ex.onclick = () => openExportSheet(res.map(x => x.r), 'Søgeresultat');
+    return;
+  }
+  if (!recipes.length) {
+    app.innerHTML = emptyHtml('🧑‍🍳', 'Din kogebog er tom', 'Tryk på den runde knap med kokkehuen for at tilføje eller scanne din første opskrift.') + bannerHtml();
+    bindBanner(); return;
+  }
+  const op = openedMap();
+  const recent = recipes.filter(r => op[r.id]).sort((a, b) => op[b.id] - op[a.id]).slice(0, 10);
+  const favs = recipes.filter(r => r.fav);
+  const count = name => recipes.filter(r => (r.categories || []).includes(name)).length;
+  app.innerHTML = `
+    ${recent.length ? `<section class="hsec"><h3>Senest åbnet</h3><div class="recent">${recent.map(r =>
+      `<a class="rc" href="#/r/${r.id}"><div class="rci">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div><span class="rcn">${esc(r.title)}</span></a>`).join('')}</div></section>` : ''}
+    <section class="hsec"><h3>Din kogebog</h3><div class="bento">
+      <a class="tile fav" href="#/c/_favoritter">
+        <div class="fthumbs">${favs.filter(r => r.thumb).slice(0, 3).map(r => `<img src="${r.thumb}" alt="">`).join('')}</div>
+        <div class="tb"><span class="tn">♥ ${favs.length}</span><b>Favoritter</b></div></a>
+      ${categories.map(c => `<a class="tile ${catPal(c.name)}" href="#/c/${catKey(c.name)}"><span class="te">${c.emoji}</span><b>${esc(c.name)}</b><span class="tn">${count(c.name)}</span></a>`).join('')}
+      <a class="tile all" href="#/c/_alle"><b>Alle opskrifter</b><span class="tn">${recipes.length} →</span></a>
+      <button class="tile edit" id="editcats">✏️ Rediger kategorier</button>
+    </div></section>
+    ${bannerHtml()}`;
+  $('#editcats').onclick = openSettings;
+  bindBanner();
+}
+
+/* ---------- gennemse: kategorier · liste · opskrift ---------- */
+function browsePool(){
+  return activeCat === FAV ? recipes.filter(r => r.fav)
+    : activeCat ? recipes.filter(r => (r.categories || []).includes(activeCat)) : recipes;
+}
+function listBody(selId){
+  const pool = browsePool(), terms = termsOf(browseQ);
+  const res = terms.length ? searchRecipes(pool, terms) : sortList(pool.map(r => ({ r })));
+  let body;
+  if (!loaded && !recipes.length) body = '<p class="muted">Indlæser…</p>';
+  else if (!res.length) body = activeCat === FAV && !terms.length
+    ? emptyHtml('🤍', 'Ingen favoritter endnu', 'Tryk på hjertet ved en opskrift for at samle den her.')
+    : emptyHtml('🔍', 'Intet fundet', terms.length ? 'Ingen opskrifter matcher din søgning.' : 'Der er ingen opskrifter i denne kategori endnu.');
+  else body = `<div class="rows">${res.map(x => rowHtml(x.r, x.hint, x.r.id === selId)).join('')}</div>`;
+  return { res, html: `<div class="listhead"><span>${plural(res.length, 'opskrift', 'opskrifter')}</span>
+      <span class="lhr">${terms.length ? '' : `<button class="linkbtn" id="sortbtn">↕︎ ${SORTS[sortBy]}</button>`}
+      ${res.length ? '<button class="linkbtn" id="exp">⬇︎ Eksportér</button>' : ''}</span></div>${body}` };
+}
+function listPanel(selId){
+  const b = listBody(selId);
+  return { res: b.res, html: `<div class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="lq" type="search" placeholder="Søg i ${esc(catLabel().toLocaleLowerCase('da'))}…" value="${esc(browseQ)}" autocomplete="off" enterkeyhint="search"></div>
+      <div id="lpbody">${b.html}</div>` };
+}
+function bindListBody(res){
+  const ex = $('#exp'); if (ex) ex.onclick = () => openExportSheet(res.map(x => x.r), catLabel());
+  const sb = $('#sortbtn'); if (sb) sb.onclick = e => { if (sb.dataset.skip) return; openSortSheet(e); };
+}
+function bindList(lp, selId){
+  bindListBody(lp.res);
+  const q = $('#lq');
+  if (q) q.oninput = () => { browseQ = q.value; const b = listBody(selId); $('#lpbody').innerHTML = b.html; bindListBody(b.res); };
+  app.querySelectorAll('#editcats, #editcats2').forEach(b => b.onclick = openSettings);
+}
+function navItems(){
+  const count = name => recipes.filter(r => (r.categories || []).includes(name)).length;
+  return [
+    { key: '_favoritter', label: 'Favoritter', emoji: '♥', n: recipes.filter(r => r.fav).length, cls: 'favn', on: activeCat === FAV },
+    { key: '_alle', label: 'Alle', emoji: '📚', n: recipes.length, cls: '', on: !activeCat },
+    ...categories.map(c => ({ key: catKey(c.name), label: c.name, emoji: c.emoji, n: count(c.name), cls: catPal(c.name), on: activeCat === c.name }))
+  ];
+}
+function sideHtml(){
+  return `<nav class="side" aria-label="Kategorier">${navItems().map((it, i) =>
+    `${i === 2 ? '<div class="sdiv"></div>' : ''}<a class="snav ${it.cls} ${it.on ? 'on' : ''}" href="#/c/${it.key}"><span class="se">${it.emoji}</span><span class="sl">${esc(it.label)}</span><span class="sn">${it.n}</span></a>`).join('')}
+    <button class="snav ghost" id="editcats2">✏️ Rediger kategorier</button></nav>`;
+}
+function renderBrowse(){
+  const lp = listPanel(null);
+  if (isMid()) {
+    app.innerHTML = `<div class="shell ${isWide() ? 'three' : 'two'}">${sideHtml()}<section class="lp">${lp.html}</section>
+      ${isWide() ? `<section class="dp"><div class="dpempty"><div class="big">🍽️</div><p>Vælg en opskrift i listen</p></div></section>` : ''}</div>`;
+  } else {
+    app.innerHTML = `<div class="cchips">${navItems().map(it => `<a class="cchip ${it.cls} ${it.on ? 'on' : ''}" href="#/c/${it.key}">${it.emoji} ${esc(it.label)}</a>`).join('')}</div>
+      <section class="lp">${lp.html}</section>`;
+    const on = app.querySelector('.cchip.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+  bindList(lp, null);
+}
+// Skift mellem telefon/tablet/computer-opsætning når vinduet ændrer størrelse
+let layoutKey = (isWide() ? 'w' : '') + (isMid() ? 'm' : '');
+window.addEventListener('resize', () => {
+  const k = (isWide() ? 'w' : '') + (isMid() ? 'm' : '');
+  if (k !== layoutKey) { layoutKey = k; if (!editRoute) render(); }
+});
+new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px')).observe(document.querySelector('header'));
 
 /* ---------- indstillinger + kategorier ---------- */
 async function saveCats(list){
@@ -1029,7 +1212,7 @@ function renderDetail(r){
         `<button class="og" data-id="${id}"><img data-img="${id}" alt="Original opskrift"></button>`).join('')}</div></section>` : '')
     + (usedIn.length ? `<section><h3>Bruges i</h3><div class="chips" style="margin:0">${usedIn.map(u => `<a class="chip" href="#/r/${u.id}">🔗 ${esc(u.title)}</a>`).join('')}</div></section>` : '');
   markOpened(r.id);
-  app.innerHTML = recipeHtml(r, {
+  const detailHtml = recipeHtml(r, {
     own: true, parts, chk: checked.get(r.id) || new Set(), partHref: p => '#/r/' + p.id, extraB,
     fav: `<button class="favbtn ${r.fav ? 'on' : ''}" id="fav" aria-label="${r.fav ? 'Fjern fra favoritter' : 'Gør til favorit'}" title="${r.fav ? 'Fjern fra favoritter' : 'Gør til favorit'}">${r.fav ? '❤️' : '🤍'}</button>`,
     hero: r.dishId ? (imgCache.get(r.dishId) || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=') : null,
@@ -1042,6 +1225,15 @@ function renderDetail(r){
       </div>
       <div class="delrow"><button class="linkdel" id="del">Slet opskrift</button></div>`
   });
+  if (isWide()) {
+    const lpScroll = $('.lp')?.scrollTop || 0;
+    const lp = listPanel(r.id);
+    app.innerHTML = `<div class="shell three">${sideHtml()}<section class="lp">${lp.html}</section><section class="dp">${detailHtml}</section></div>`;
+    bindList(lp, r.id);
+    const lpEl = $('.lp'); lpEl.scrollTop = lpScroll;
+    const sel = lpEl.querySelector('.row.sel');
+    if (sel && (sel.offsetTop < lpEl.scrollTop || sel.offsetTop > lpEl.scrollTop + lpEl.clientHeight - 60)) sel.scrollIntoView({ block: 'center' });
+  } else app.innerHTML = detailHtml;
   bindRecipeCommon(r.id);
   $('#share').onclick = () => openShareSheet(r);
   $('#edit').onclick = $('#edit2').onclick = () => { location.hash = '#/edit/' + r.id; };
@@ -1055,8 +1247,8 @@ function renderDetail(r){
     try { await w(setDoc(doc(recCol(), r.id), { fav: on }, { merge: true })); }
     catch (e) { toast('Fejl: ' + e.message); }
   };
-  app.querySelectorAll('[data-tag]').forEach(b => b.onclick = () => { searchEl.value = b.dataset.tag; activeCat = null; lsSet('activeCat', null); listScroll = 0; location.hash = '#/'; });
-  app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { searchEl.value = ''; activeCat = b.dataset.cat; lsSet('activeCat', activeCat); listScroll = 0; location.hash = '#/'; });
+  app.querySelectorAll('.detail [data-tag]').forEach(b => b.onclick = () => { searchEl.value = b.dataset.tag; scrollPos['#/'] = 0; location.hash = '#/'; });
+  app.querySelectorAll('.detail [data-cat]').forEach(b => b.onclick = () => { location.hash = '#/c/' + catKey(b.dataset.cat); });
   if (r.dishId) {
     const hero = $('#hero');
     hero.onclick = () => openLightbox(imgCache.get(r.dishId) || hero.src);
